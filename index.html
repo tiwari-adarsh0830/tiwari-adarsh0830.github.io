@@ -206,11 +206,11 @@ h1{font-size:clamp(46px,7vw,84px);line-height:.95;letter-spacing:-.03em}
 <p class="meta">Ranking score, MAP@100. Trained models scored on about 22 thousand users, the popular list on everyone. With a classmate, Spring 2026. <a href="https://github.com/tiwari-adarsh0830/goodreads-recommender">Code</a></p>
 </article>
 <article class="card" style="background:#8fd0de">
-<div class="big">1.15</div><p>Sharpe in simulation, against 0.61 without a teacher</p>
+<div class="big">1.15</div><p>Sharpe while training, up from -0.04 before I fixed the bug</p>
 <h3>A trader that trains in a fake market</h3>
 <p>One agent learns to trade five linked assets while another sets it harder and harder markets. Training collapsed at first. I traced it to how we measured difficulty and fixed it.</p>
-<div class="bars" data-b='[["Random markets","-0.17",0],["One fixed market","0.61",53],["Set by the teacher","1.15",100,1]]'></div>
-<p class="meta">One run per setup, simulated only, so it says nothing about real trading. Built with a classmate, Spring 2026. <a href="https://github.com/heyy-ishan/Adversial-teacher-student-Market-Simulation">Code</a></p>
+<div class="bars" data-b='[["Before the fix","-0.04",0],["After the fix","1.15",100,1]]'></div>
+<p class="meta">One run each, simulated only. A plain momentum strategy scored about 1.03, so the result here is the fix, not the trading. Built with a classmate, Spring 2026. <a href="https://github.com/heyy-ishan/Adversial-teacher-student-Market-Simulation">Code</a></p>
 </article>
 </div></div></section>
 
