@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A trader that trains in a fake market | Adarsh Tiwari</title>
+<meta name="description" content="A reinforcement learning project where one agent sets harder and harder markets for another. Training collapsed, and this is how the cause was found and fixed.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="A trader that trains in a fake market">
+<meta property="og:description" content="Finding and fixing a training collapse in a teacher and student market simulator. A case study by Adarsh Tiwari.">
+<meta property="og:image" content="https://tiwari-adarsh0830.github.io/preview.jpg">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="me" href="index.html">Adarsh Tiwari</a><a href="index.html#projects">Projects</a><a href="index.html#experience">Experience</a><a href="index.html#contact">Contact</a></div></header>
+
+<div class="head"><div class="in">
+<h1>A trader that trains in a fake market</h1>
+<p class="lede">One agent learns to trade. Another keeps changing the market to make it harder. Training collapsed, and the interesting part of this project is why.</p>
+<dl class="facts">
+<div><dt>Where</dt><dd>Reinforcement learning project, NYU, Spring 2026</dd></div>
+<div><dt>Team</dt><dd>Built with a classmate</dd></div>
+<div><dt>Stack</dt><dd>PyTorch, Gymnasium, custom PPO</dd></div>
+<div><dt>Code</dt><dd><a href="https://github.com/heyy-ishan/Adversial-teacher-student-Market-Simulation">Repo</a></dd></div>
+</dl>
+</div></div>
+
+<main class="story">
+<h2>The setup</h2>
+<p>The simulator has four layers, each built on the one before it.</p>
+<ol>
+<li>A market with five linked assets, each with its own order book.</li>
+<li>A crowd of rule-based traders that give the market its behavior: a market maker, momentum and mean-reversion traders, a manipulator, noise traders and a large institution.</li>
+<li>A student, a Transformer and LSTM network that learns to split a portfolio across the five assets.</li>
+<li>A teacher that decides what kind of market the student trains in next.</li>
+</ol>
+<p>The teacher is rewarded for keeping the market in a target zone, a little harder than what the student can already handle. Too easy and the student learns nothing. Too hard and it can't learn at all.</p>
+
+<p class="note">My part: I built the first version of the simulator, which my classmate later rewrote to run on a GPU. After that I worked on getting training to hold up. I fixed bugs in the order book and the training loop, a warm-up stage that never ended, and the collapse on this page.</p>
+
+<h2>What went wrong</h2>
+<p>A long run started well and then fell apart. The student's Sharpe ratio rose above 1 early on and ended below zero. Shorter runs had looked fine, so nothing had caught it.</p>
+<p>I traced it to how the target zone was defined. The difficulty target went up with the training clock and nothing else.</p>
+<pre><span class="old"># before: rises with the clock, whatever the student does
+target = base + slope * training_progress</span></pre>
+<p>If the student had a bad stretch, the target kept climbing anyway. The teacher was still paid to hit it, so it built harder markets for a student that was already struggling. The student got worse, the gap got wider, and the loop fed itself.</p>
+
+<figure class="fig">
+<h3>The idea, before and after</h3>
+<div class="scroll"><svg viewBox="0 0 720 250" role="img" aria-label="Two sketches. Before: the difficulty target rises in a straight line while the student's ability rises, stalls and falls away from it. After: the target follows a little above the student's ability the whole way.">
+<g stroke="var(--line)"><line x1="40" y1="200" x2="330" y2="200"/><line x1="40" y1="40" x2="40" y2="200"/><line x1="400" y1="200" x2="690" y2="200"/><line x1="400" y1="40" x2="400" y2="200"/></g>
+<text x="40" y="24">Before</text><text x="400" y="24">After</text>
+<text class="q" x="185" y="222" text-anchor="middle">Training time</text><text class="q" x="545" y="222" text-anchor="middle">Training time</text>
+<path d="M40 150 L330 50" fill="none" stroke="var(--coral)" stroke-width="4" stroke-linecap="round"/>
+<path d="M40 180 C100 150 140 120 175 122 C215 124 250 160 330 196" fill="none" stroke="var(--bar)" stroke-width="4" stroke-linecap="round"/>
+<text x="322" y="42" text-anchor="end">Difficulty target</text><text x="96" y="186">Student</text>
+<path d="M400 150 C470 118 520 104 560 100 C610 95 650 78 690 62" fill="none" stroke="var(--coral)" stroke-width="4" stroke-linecap="round"/>
+<path d="M400 180 C470 148 520 134 560 130 C610 125 650 108 690 92" fill="none" stroke="var(--bar)" stroke-width="4" stroke-linecap="round"/>
+<text x="682" y="52" text-anchor="end">Difficulty target</text><text x="682" y="130" text-anchor="end">Student</text>
+<text class="q" x="360" y="244" text-anchor="middle">A sketch of the mechanism. These lines are not measured data.</text>
+</svg></div>
+</figure>
+
+<h2>The fix</h2>
+<p>Tie the target to the student. Once there are 20 rounds of history, the target is the student's recent Sharpe plus a margin. If the student slips, the target comes down with it. Variable names are shortened here.</p>
+<pre>margin = base + slope * training_progress
+<span class="new">if len(sharpe_history) >= 20:
+    target = rolling_sharpe + margin   # stays just ahead of the student
+else:
+    target = margin                    # until there is enough history</span></pre>
+
+<figure class="fig">
+<h3>Sharpe ratio while training, last 100 of 5,000 rounds</h3>
+<div style="margin-top:20px;max-width:640px">
+<div class="b"><span>Before the fix<em>-0.04</em></span><i style="--w:0%"></i></div>
+<div class="b top"><span>After the fix<em>1.15</em></span><i style="--w:100%"></i></div>
+</div>
+<figcaption>One run each with the same seed, on a laptop CPU. Simulated markets only.</figcaption>
+</figure>
+
+<h2>What this doesn't show</h2>
+<ul>
+<li>It is one run before and one after. It needs several seeds before anyone can put a range on that 1.15.</li>
+<li>A plain momentum strategy scored about 1.03 in the same simulator. So this is not evidence of a good trading strategy. The result is that training stopped collapsing.</li>
+<li>Everything here is simulated. None of it has touched real market data.</li>
+</ul>
+
+<h2>Why it was hard to see</h2>
+<p>Nothing crashed. The teacher was doing exactly what its reward paid it to do. The reward was tied to the wrong thing, and a 1,000 round run was too short for that to show. It took a 5,000 round run to see the collapse.</p>
+<p class="links"><a href="https://github.com/heyy-ishan/Adversial-teacher-student-Market-Simulation">Code</a></p>
+</main>
+
+<footer class="band next"><div class="in">
+<div><h2>Back to the start: it copied the style. It copied the facts too.</h2><p>How often an email assistant leaks details from your old emails.</p><p class="links"><a href="email-study.html">Read the case study</a><a href="index.html#projects">All projects</a></p></div>
+<div><p>Hiring for June 2027?</p><p><a href="mailto:at7095@nyu.edu">at7095@nyu.edu</a></p></div>
+</div></footer>
+</body>
+</html>

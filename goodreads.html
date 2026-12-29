@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Books, from 223 million interactions | Adarsh Tiwari</title>
+<meta name="description" content="Book recommenders in Spark on the Goodreads dataset. What people read predicted far better than how they rated it.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Books, from 223 million interactions">
+<meta property="og:description" content="Recommenders in Spark on 876 thousand Goodreads readers. A case study by Adarsh Tiwari.">
+<meta property="og:image" content="https://tiwari-adarsh0830.github.io/preview.jpg">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="me" href="index.html">Adarsh Tiwari</a><a href="index.html#projects">Projects</a><a href="index.html#experience">Experience</a><a href="index.html#contact">Contact</a></div></header>
+
+<div class="head"><div class="in">
+<h1>Books, from 223 million interactions</h1>
+<p class="lede">We built book recommenders in Spark on the Goodreads dataset and compared what they learn from. What people read was far more useful than how they rated it.</p>
+<dl class="facts">
+<div><dt>Where</dt><dd>Big Data capstone, NYU, Spring 2026</dd></div>
+<div><dt>Team</dt><dd>With a classmate</dd></div>
+<div><dt>Data</dt><dd>876 thousand readers, 2.4 million books</dd></div>
+<div><dt>Code</dt><dd><a href="https://github.com/tiwari-adarsh0830/goodreads-recommender">Repo and results</a></dd></div>
+</dl>
+</div></div>
+
+<main class="story">
+<h2>The question</h2>
+<p>Goodreads records two kinds of signal. Someone marks a book as read, which is plentiful and vague. Or they give it stars, which is precise and much rarer. If you can only recommend 100 books to each person, which signal should the model learn from?</p>
+
+<p class="note">My part: the main pipeline. I converted the data, made the split, and built the popularity baseline and the ALS models on the cluster. My classmate added the follow-up checks, including merging editions and the resampled ranges. We made the design decisions together.</p>
+
+<h2>What we built</h2>
+<ul>
+<li>A split of every reader's history into 70% to train on, 15% to tune on and 15% held back for the final test. Readers with fewer than 10 interactions only go into training.</li>
+<li>A baseline that recommends the most-read books to everyone.</li>
+<li>Three matrix factorization models with ALS: one on star ratings only, one on what people read, and one that combines reading, ratings and reviews.</li>
+<li>A search with MinHash for the 100 pairs of books whose readers overlap the most.</li>
+</ul>
+<p>Everything ran in PySpark on NYU's Dataproc cluster.</p>
+
+<h2>Reading beat ratings by a wide margin</h2>
+<figure class="fig">
+<h3>How good are the top 100 picks, on books each reader went on to read</h3>
+<div style="margin-top:20px;max-width:640px">
+<div class="b"><span>Star ratings only<em>0.000006</em></span><i style="--w:0%"></i></div>
+<div class="b"><span>Most-read books, same list for everyone<em>0.0315</em></span><i style="--w:41.6%"></i></div>
+<div class="b"><span>What people read, plus reviews<em>0.0719</em></span><i style="--w:94.9%"></i></div>
+<div class="b"><span>What people read<em>0.0738</em></span><i style="--w:97.4%"></i></div>
+<div class="b top"><span>Reading weighted by rating, plus reviews<em>0.0758</em></span><i style="--w:100%"></i></div>
+</div>
+<figcaption>MAP@100 on the test split. The trained models are scored on a 3% sample of readers, about 22 thousand, because of cluster limits. The most-read list is scored on everyone.</figcaption>
+</figure>
+<p>The reading model scored about 2.3 times the most-read list. The ratings model scored close to zero. Only about 46% of interactions have a rating at all, and we were grading on what people go on to read, not on what they would rate highly.</p>
+<p>We checked whether that grading was unfair to the ratings model by scoring it only against books people had rated. It stayed close to zero.</p>
+
+<h2>The best model is not a clear winner</h2>
+<p>Weighting reads by their rating gave the best numbers. The gain over the plain reading model is small, so we resampled readers 500 times to see how much the scores move by chance.</p>
+<figure class="fig">
+<h3>The two best models, with the range each score could plausibly fall in</h3>
+<div class="scroll"><svg viewBox="0 0 720 170" role="img" aria-label="Two horizontal ranges on a shared axis from 0.070 to 0.080. Reading only: 0.0715 to 0.0764, centre 0.0737. Combined: 0.0740 to 0.0788, centre 0.0765. The ranges overlap between 0.0740 and 0.0764.">
+<rect x="304" y="18" width="134.4" height="104" fill="var(--coral)" opacity=".18"/>
+<g stroke="var(--line)"><line x1="80" y1="122" x2="640" y2="122"/><line x1="80" y1="118" x2="80" y2="126"/><line x1="220" y1="118" x2="220" y2="126"/><line x1="360" y1="118" x2="360" y2="126"/><line x1="500" y1="118" x2="500" y2="126"/><line x1="640" y1="118" x2="640" y2="126"/></g>
+<g text-anchor="middle"><text class="q" x="80" y="144">0.0700</text><text class="q" x="220" y="144">0.0725</text><text class="q" x="360" y="144">0.0750</text><text class="q" x="500" y="144">0.0775</text><text class="q" x="640" y="144">0.0800</text></g>
+<g stroke="var(--bar)" stroke-width="5" stroke-linecap="round"><line x1="164" y1="52" x2="438.4" y2="52"/></g><circle cx="287.2" cy="52" r="8" fill="var(--bar)"/>
+<text x="164" y="36">What people read</text>
+<g stroke="var(--coral)" stroke-width="5" stroke-linecap="round"><line x1="304" y1="96" x2="572.8" y2="96"/></g><circle cx="444" cy="96" r="8" fill="var(--coral)"/>
+<text x="580" y="84" text-anchor="end">Reading weighted by rating, plus reviews</text>
+<text class="q" x="371" y="164" text-anchor="middle">The shaded band is where the two ranges overlap.</text>
+</svg></div>
+<figcaption>95% ranges from 500 resamples of about 7,700 test readers in a 1% sample, so the centres differ slightly from the chart above. The direction is consistent. The ranges overlap, so we don't call it a decisive win.</figcaption>
+</figure>
+
+<h2>The most similar books were mostly the same book</h2>
+<p>The 100 most similar pairs had reader overlap between 0.896 and 0.950. Most of them turned out to be two editions of one book. After merging editions, the 100 pairs collapsed to 37 pairs of different works.</p>
+<p class="note">The similarity numbers alone would have looked like a strong result. Looking at which books were in the pairs is what showed they weren't.</p>
+
+<h2>What this doesn't show</h2>
+<ul>
+<li>The trained models were scored on a sample of readers, not all 876 thousand.</li>
+<li>We wrote a wider tuning sweep for the reading model and didn't get to run it, so its settings are not tuned as carefully as they could be.</li>
+<li>MAP rewards recommending what people already tend to read. It says nothing about whether the picks are new or interesting to them.</li>
+</ul>
+
+<h2>Built with</h2>
+<p>PySpark on Dataproc with HDFS, ALS for the three models, MinHash LSH for the book pairs, and union-find to merge editions. The repo has the numbered pipeline, the saved outputs and a walkthrough of what broke along the way.</p>
+<p class="links"><a href="https://github.com/tiwari-adarsh0830/goodreads-recommender">Code and results</a><a href="https://github.com/tiwari-adarsh0830/goodreads-recommender/blob/main/WALKTHROUGH.md">The walkthrough</a></p>
+</main>
+
+<footer class="band next"><div class="in">
+<div><h2>Next: a trader that trains in a fake market</h2><p>A training run that collapsed, and the one-line reason why.</p><p class="links"><a href="simulator.html">Read the case study</a><a href="index.html#projects">All projects</a></p></div>
+<div><p>Hiring for June 2027?</p><p><a href="mailto:at7095@nyu.edu">at7095@nyu.edu</a></p></div>
+</div></footer>
+</body>
+</html>

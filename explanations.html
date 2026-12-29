@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ask a model why, and the answer depends on how you ask | Adarsh Tiwari</title>
+<meta name="description" content="Three common ways of explaining GPT-2 point at different parts of the model. We built a tool that checks each one against switching the parts off.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Ask a model why, and the answer depends on how you ask">
+<meta property="og:description" content="A visual tool that checks explanation methods for GPT-2 against experiments. A case study by Adarsh Tiwari.">
+<meta property="og:image" content="https://tiwari-adarsh0830.github.io/preview.jpg">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="bar"><div class="in"><a class="me" href="index.html">Adarsh Tiwari</a><a href="index.html#projects">Projects</a><a href="index.html#experience">Experience</a><a href="index.html#contact">Contact</a></div></header>
+
+<div class="head"><div class="in">
+<h1>Ask a model why, and the answer depends on how you ask</h1>
+<p class="lede">Explanation methods for language models are supposed to tell you which parts of the model produced an answer. We built a tool that shows where three of them disagree, and checks each one against an experiment.</p>
+<dl class="facts">
+<div><dt>Where</dt><dd>Visualization for ML final project, NYU, Fall 2026</dd></div>
+<div><dt>Team</dt><dd>With a classmate</dd></div>
+<div><dt>Models</dt><dd>GPT-2 small and medium, Pythia-410M</dd></div>
+<div><dt>Try it</dt><dd><a href="https://tiwari-adarsh0830.github.io/where-explanations-disagree/">Open the live tool</a></dd></div>
+</dl>
+</div></div>
+
+<main class="story">
+<h2>The question</h2>
+<p>GPT-2 reads "When Mary and John went to the store, John gave a drink to" and answers Mary. It has 144 attention heads. Which ones did the work?</p>
+<p>There are quick ways to answer that. You can look at where a head pays attention. You can measure how much a head pushes the answer directly. You can estimate its effect with gradients. People use these all the time, and they often point at different heads.</p>
+<p>There is also a slow way that is closer to an experiment. Replace one head's output with what it produces on a scrambled prompt and see how much the answer suffers. We used that as the yardstick and asked which quick method agrees with it.</p>
+
+<p class="note">My part: I built the pipeline that scores all 144 heads and the D3 tool on top of it, and I ran the repeat checks on the two other models.</p>
+
+<figure class="fig">
+<h3>The same 144 heads, ranked four ways</h3>
+<div class="row" id="ways" style="margin-top:14px"></div>
+<canvas class="cube" id="cube" tabindex="0" role="img" aria-label="The 144 attention heads of GPT-2 small as bars, in 12 rows of 12. Taller bars are heads the chosen ranking puts higher. Arrow keys turn it."></canvas>
+<div class="row"><button type="button" id="truth" aria-pressed="false">Mark the 10 that mattered most when switched off</button></div>
+<p class="meta" id="info" style="margin-top:14px;min-height:3em">Drag to turn it. Hover or tap a bar to see where each ranking puts that head.</p>
+<figcaption>Each bar is one attention head, in 12 rows for the 12 layers, with the last layer at the back. Height and colour come from the head's rank, not its raw score. With the marks on, an outline shows how tall a bar would be under the experiment.</figcaption>
+</figure>
+
+<h2>What we built</h2>
+<p>A pipeline in PyTorch and TransformerLens that scores all 144 heads five ways on 120 prompts, and a D3 tool with 13 linked views on top of it. The selected head, method and filters are shared across the views and kept in the link, so a figure can be reproduced from its URL. Each view can be saved as an SVG.</p>
+
+<figure class="fig">
+<h3>The same heads, ranked by the experiment and by each method</h3>
+<img class="shot" src="img/tool-slopes.webp" width="1800" height="756" alt="Four slope charts from the tool. In each, lines join a head's rank under the experiment on the left to its rank under one method on the right. Attention and logit attribution have many steep crossing lines. Attribution patching has few.">
+<figcaption>From the tool. Each line is one head. Red lines are heads the method ranks at least twice as low as the experiment does. The bold line is head 5.5: third most important when switched off, 73rd by attention.</figcaption>
+</figure>
+
+<h2>Attention agreed worst, partly because of where people read it</h2>
+<p>In our main setup, attention at the final word agreed with the experiment at 0.17 on a scale where 1 is the same ranking. Logit attribution got 0.36 and attribution patching 0.88.</p>
+<p>A head's layer number alone gets 0.22. So in this setup, looking at attention the usual way told us less than knowing how deep the head sits.</p>
+<p>Much of that is about position. The heads that matter in the middle of this task do their work at earlier words, and the usual reading only looks at the last one. Reading each head at the best of six hand-picked positions raised agreement from 0.17 to 0.54, and to 0.52 on sentence templates it hadn't seen.</p>
+
+<figure class="fig">
+<h3>Five maps of the same 144 heads</h3>
+<img class="shot" src="img/tool-grids.webp" width="1700" height="1172" alt="Five grids of 12 by 12 squares from the tool, one per method. Darker squares are heads the method ranks higher. The dark squares fall in different places from one grid to the next.">
+<figcaption>From the tool. Rows are layers, columns are heads, darker means ranked higher. The outlined square is head 5.5. Dots mark heads that earlier research identified as part of the circuit for this task.</figcaption>
+</figure>
+
+<h2>Then the yardstick moved</h2>
+<p>Everything above uses one way of switching a head off. There are others, and they are all in use. We reran the comparison under four more.</p>
+
+<figure class="fig">
+<h3>Agreement with the experiment, under five versions of the experiment</h3>
+<div class="tbl"><table class="heat">
+<thead><tr><th></th><th>Our main setup</th><th>Replace with the average</th><th>Flip a name</th><th>Final word only</th><th>Put the clean output back</th></tr></thead>
+<tbody>
+<tr><th>Attention at the final word</th><td style="--v:.17">0.17</td><td style="--v:.07">0.07</td><td style="--v:.31">0.31</td><td style="--v:.49">0.49</td><td style="--v:.50">0.50</td></tr>
+<tr><th>Attention at the best of six positions</th><td style="--v:.54">0.54</td><td style="--v:.41">0.41</td><td style="--v:.37">0.37</td><td style="--v:.15">0.15</td><td style="--v:.39">0.39</td></tr>
+<tr><th>Logit attribution</th><td style="--v:.36">0.36</td><td style="--v:.33">0.33</td><td style="--v:.48">0.48</td><td class="win" style="--v:.58">0.58</td><td class="win" style="--v:.60">0.60</td></tr>
+<tr><th>Attribution patching</th><td class="win" style="--v:.88">0.88</td><td class="win" style="--v:.80">0.80</td><td class="win" style="--v:.60">0.60</td><td style="--v:.49">0.49</td><td style="--v:.51">0.51</td></tr>
+</tbody></table></div>
+<figcaption>Rank correlation over the 144 heads. The outlined cell is the best method in each column. Attention at the final word goes from clearly worst to level with attribution patching depending on the column, and attribution patching only stands out against the versions it was designed to approximate.</figcaption>
+</figure>
+
+<p>The versions of the experiment don't agree with each other that well either. Two of them share only 4 of their top 10 heads. So "which explanation is right" has no single answer here. It depends on what you mean by a head mattering, and the tool lets you switch between the meanings and watch the rankings change.</p>
+
+<h2>Switching off one head at a time misses the backups</h2>
+<p>Earlier research found three heads that move the right name to the output. Knocking out all three lowered the model's margin for the right name by only 0.11 on average, out of 4.19. Knocking them out together with eight backup heads lowered it by 2.66. The backups step in when the main heads go quiet, so testing heads one at a time undercounts both groups. The tool has group knockouts for that reason.</p>
+
+<h2>Why they disagree, tested</h2>
+<p>Each method only matches the experiment if an assumption holds for that head. Attention assumes the head acts at the final word. Logit attribution assumes the effect goes straight to the output. Attribution patching assumes the effect grows in a straight line. We ran a separate experiment for each assumption and asked whether broken assumptions explain the heads a method gets wrong.</p>
+<ul>
+<li>One result held up under every check we ran. Attribution patching gets heads wrong where their effect bends away from a straight line. It held with different cutoffs, on split halves of the prompts, after correcting for the number of tests, and again on a model from a different family.</li>
+<li>Attention's result points the same way every time but is not significant after that correction. We report it as consistent, not established.</li>
+<li>In GPT-2 small, several assumptions break for most important heads whether or not the method agrees with the experiment. So agreement by itself proves little there.</li>
+</ul>
+<p class="note">We fixed every rule and threshold before running GPT-2 medium and Pythia-410M, so those runs test the idea on models the rules were not tuned on.</p>
+
+<h2>What this doesn't show</h2>
+<ul>
+<li>Two tasks, both ones where earlier research had already mapped the circuit. That gave us something to check against. It also means these are friendly cases.</li>
+<li>On the second task, comparing years, plain attention did well. The attention result is about this task and this way of reading it, not about attention in general.</li>
+<li>Some comparisons rest on a handful of heads. Where a result depends on one or two heads, the write-up says so.</li>
+</ul>
+
+<h2>How it was checked</h2>
+<p>A fresh clone in a fresh environment reproduces every committed result file exactly. Running on a second kind of processor turned up tied values being sorted in a different order, so every sort is now stable and the files match on both. Headless browser tests load every view, compare the numbers on the page with the result files, and check keyboard use, phone widths and the saved figures. The interventions behind the assumption checks were also recomputed a second way and match to four decimal places.</p>
+
+<h2>Built with</h2>
+<p>PyTorch, TransformerLens, NumPy and SciPy for the pipeline. D3 for the tool. Playwright for the page tests. The final report is an eight-page paper in the IEEE VIS format.</p>
+<p class="links"><a href="https://tiwari-adarsh0830.github.io/where-explanations-disagree/">Open the live tool</a><a href="https://github.com/tiwari-adarsh0830/where-explanations-disagree">Code and results</a></p>
+</main>
+
+<footer class="band next"><div class="in">
+<div><h2>Next: books, from 223 million interactions</h2><p>Recommenders in Spark, and why ratings turned out to be nearly useless.</p><p class="links"><a href="goodreads.html">Read the case study</a><a href="index.html#projects">All projects</a></p></div>
+<div><p>Hiring for June 2027?</p><p><a href="mailto:at7095@nyu.edu">at7095@nyu.edu</a></p></div>
+</div></footer>
+<script src="heads.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),names=['Attention','Logit attribution','Attribution patching','Switching each head off'];
+let way=0;
+const cube=heads3d($('cube'),i=>{const h=HEADS[i];$('info').textContent=`Layer ${i/12|0}, head ${i%12}${h[4]?' ('+h[4].toLowerCase()+')':''}. Attention ranks it ${h[0]} of 144, logit attribution ${h[1]}, attribution patching ${h[2]}. Switching it off ranks it ${h[3]}.`});
+$('ways').innerHTML=names.map(n=>`<button type="button">${n}</button>`).join('');
+const pick=k=>{way=k;cube.method(k);[...$('ways').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===k))};
+[...$('ways').children].forEach((b,k)=>b.addEventListener('click',()=>pick(k)));
+$('truth').addEventListener('click',()=>{const v=$('truth').getAttribute('aria-pressed')!=='true';$('truth').setAttribute('aria-pressed',v);cube.mark(v)});
+pick(0);
+}
+</script>
+</body>
+</html>

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Adarsh Tiwari</title>
+<meta name="claude:search" content="Portfolio site of Adarsh Tiwari, a data scientist. A skyline at dusk where each lit window is a home loan, a career timeline, four projects with interactive figures and links to case studies, work history and contact details. Dark blue, coral and warm yellow.">
 <meta name="description" content="Adarsh Tiwari, data scientist. Credit risk modeling and language model evaluation. NYU MS in Data Science, May 2027.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="Adarsh Tiwari, data scientist">
@@ -14,30 +15,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Adarsh Tiwari, data scientist. A city skyline at dusk with lit windows.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700;800&display=swap">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1b2a);--ink:light-dark(#0f2537,#eef3f6);--soft:light-dark(#4c6070,#a9bbc8);--line:light-dark(#d5dfe5,#274055);--panel:light-dark(#eef4f6,#132b3f);--link:light-dark(#0d5f80,#86d0e6);--cold:light-dark(#d3e0e6,#1f3d53);--hot:#ff6f48;--night:#0f2b40;--coral:#ff7f5c;--lamp:#ffd98a}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-.band{padding:clamp(48px,7vw,100px) max(5vw,18px)}
-.in{max-width:1180px;margin:0 auto}
-h1,h2,h3,p,figure{margin:0}
-h1,h2,h3{font-family:Gabarito,Figtree,system-ui,sans-serif;font-weight:800;letter-spacing:-.015em}
-h2{font-size:clamp(34px,4.6vw,52px);line-height:1.04;text-wrap:balance}
-h3{font-size:clamp(23px,2.4vw,28px);line-height:1.12}
-a{color:var(--link);text-underline-offset:3px;font-weight:600}
-button{font:600 16px/1.2 Figtree,system-ui,sans-serif;min-height:44px;padding:9px 16px;border:2px solid var(--line);border-radius:99px;background:transparent;color:var(--ink);cursor:pointer}
-button:hover{border-color:currentColor}
-button[aria-pressed=true]{background:var(--night);border-color:var(--night);color:#fff}
-:root[data-theme=dark] button[aria-pressed=true]{background:var(--lamp);border-color:var(--lamp);color:#0f2537}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) button[aria-pressed=true]{background:var(--lamp);border-color:var(--lamp);color:#0f2537}}
-:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
-.row{display:flex;flex-wrap:wrap;gap:8px}
-.meta{color:var(--soft);font-size:15px;line-height:1.5}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<link rel="preload" href="fonts/gabarito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 
@@ -66,12 +45,13 @@ h1{font-size:clamp(46px,7vw,84px);line-height:.95;letter-spacing:-.03em}
 .count b{display:block;font:800 clamp(24px,2.6vw,32px)/1.1 Gabarito,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
 .count i{display:inline-block;width:9px;height:12px;margin-right:6px}
 .panel button{color:#fff;border-color:rgba(255,255,255,.5)}
+.panel button[aria-pressed=true]{background:var(--lamp);border-color:var(--lamp);color:#0f2537}
 .panel .row{margin-top:12px;align-items:center}
 @media(max-width:820px){.panel{grid-template-columns:minmax(0,1fr)}}
 </style>
 <header class="hero" id="top">
 <canvas id="city" role="img" aria-label="A city skyline at dusk. Lit windows are home loans that are still open."></canvas>
-<nav aria-label="Page"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Page"><a href="#path">Path</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
 <div class="intro">
 <h1>Adarsh Tiwari</h1>
 <p>Data scientist. I build credit risk models and test where language models go wrong. I finish my MS at NYU in May 2027 and I'm looking for full-time roles from June.</p>
@@ -96,13 +76,53 @@ h1{font-size:clamp(46px,7vw,84px);line-height:.95;letter-spacing:-.03em}
 </header>
 
 <style>
-.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(30px,5vw,76px);align-items:start}
+.hello{display:flex;justify-content:space-between;align-items:center;gap:28px clamp(28px,5vw,72px)}
+.hello img{flex:none;width:264px;border-radius:50%}
+@media(max-width:700px){.hello{flex-direction:column;align-items:flex-start}.hello img{width:220px}}
+.gantt{list-style:none;margin:clamp(28px,4vw,48px) 0 0;padding:0;--label:300px}
+.gantt li{display:grid;grid-template-columns:var(--label) minmax(0,1fr);gap:0 24px;align-items:center;min-height:56px;border-top:1px solid var(--line)}
+.gantt li.years{min-height:34px;border-top:0;color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums}
+.gantt .who{padding:9px 0;line-height:1.3}
+.gantt .who b{display:block;font:700 19px/1.2 Gabarito,sans-serif}
+.gantt .who span{font-size:15px;color:var(--soft)}
+.track{display:grid;grid-template-columns:repeat(120,minmax(0,1fr));align-self:stretch;align-items:center;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 10%)}
+.years .track{background:none}
+.years .track span{grid-column:span 12;padding-left:5px}
+.track i{grid-column:var(--a)/var(--z);height:22px;border-radius:5px;background:light-dark(#1f5a73,#5fa6bf)}
+.work .track i{background:var(--coral)}
+.gantt+.key{margin-top:18px;color:var(--soft)}
+@media(max-width:820px){.gantt li{grid-template-columns:minmax(0,1fr);padding:8px 0 12px}.gantt .who{padding:4px 0 6px}.track{min-height:26px}.gantt li.years{padding:0}.years .who{display:none}.years .track span:nth-child(even){visibility:hidden}}
+</style>
+<section class="band" id="path"><div class="in">
+<div class="hello">
+<div><h2>How I got here</h2>
+<p class="lede">Two math degrees, two years modeling mortgage credit risk at a bank, then data science at NYU.</p></div>
+<img src="img/adarsh.jpg" width="562" height="562" alt="Adarsh Tiwari in a dark suit and cap, smiling, with the London skyline behind him.">
+</div>
+<ol class="gantt">
+<li class="years" aria-hidden="true"><div class="who"></div><div class="track"><span>2018</span><span>2019</span><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span><span>2027</span></div></li>
+<li><div class="who"><b>University of Delhi</b><span>BSc (Honors) in Mathematics, 2018 to 2021</span></div><div class="track"><i style="--a:7;--z:42"></i></div></li>
+<li><div class="who"><b>IIT Roorkee</b><span>MS in Mathematics, 2021 to 2023</span></div><div class="track"><i style="--a:42;--z:66"></i></div></li>
+<li class="work"><div class="who"><b>ICICI Bank</b><span>Credit Modeling Analyst, Jun 2023 to May 2025</span></div><div class="track"><i style="--a:66;--z:90"></i></div></li>
+<li><div class="who"><b>New York University</b><span>MS in Data Science, expected May 2027</span></div><div class="track"><i style="--a:93;--z:114"></i></div></li>
+<li class="work"><div class="who"><b>NYU Stern</b><span>Research Assistant, since Apr 2026</span></div><div class="track"><i style="--a:100;--z:109"></i></div></li>
+<li class="work"><div class="who"><b>26North Partners</b><span>Risk Management Intern, Jun to Dec 2026</span></div><div class="track"><i style="--a:102;--z:109"></i></div></li>
+<li class="work"><div class="who"><b>NYU Center for Data Science</b><span>Grader and proctor, Fall 2026</span></div><div class="track"><i style="--a:105;--z:109"></i></div></li>
+</ol>
+<p class="key"><span><i style="background:light-dark(#1f5a73,#5fa6bf)"></i>Study</span><span><i style="background:#ff7f5c"></i>Work</span></p>
+</div></section>
+
+<style>
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(30px,5vw,76px);align-items:start;margin-top:clamp(56px,8vw,112px)}
+.feat:first-of-type{margin-top:clamp(28px,4vw,48px)}
 .feat>div:first-child{position:sticky;top:40px}
 .feat>div:first-child p{margin-top:16px;max-width:34em}
 .feat .meta{margin-top:16px}
-.links{display:flex;flex-wrap:wrap;gap:2px 22px;margin-top:10px}
-.links a{padding:9px 0}
+.feat h3{font-size:clamp(30px,3.6vw,44px);line-height:1.04;text-wrap:balance}
+.read{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:99px;background:light-dark(#0f2b40,#ffd98a);color:light-dark(#fff,#0f2537);text-decoration:none;margin-top:18px}
+.read:hover{background:var(--coral);color:#0f2537}
 .toy{background:var(--panel);border-radius:18px;padding:clamp(18px,2.4vw,28px)}
+.toy+.toy,.toy+figure{margin-top:16px}
 .ask{font:700 21px/1.2 Gabarito,sans-serif;margin-bottom:14px}
 .mail{background:#fff;color:#0f2537;border-radius:10px;padding:14px 18px;margin-top:12px;line-height:1.55}
 .mail b{display:block;font-size:14px;font-weight:600;color:#4c6070;margin-bottom:4px}
@@ -113,23 +133,33 @@ h1{font-size:clamp(46px,7vw,84px);line-height:.95;letter-spacing:-.03em}
 .toy>.row{margin-top:14px}
 .hundred{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:5px;margin-top:18px}
 .hundred i{aspect-ratio:1/1.15;border-radius:3px;background:light-dark(#c5d3db,#2d4a60);transition:background .35s}
-:root[data-theme=light] .hundred i{background:#c5d3db}
-.hundred i.hit,:root[data-theme=light] .hundred i.hit{background:var(--coral)}
+.hundred i.hit{background:var(--coral)}
 .big{font:800 44px/1 Gabarito,sans-serif;font-variant-numeric:tabular-nums}
 .say{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-top:18px}
 .say span:last-child{flex:1 1 14em}
-.second{margin-top:clamp(56px,8vw,112px)}
+.heads{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin-top:18px}
+.heads button{aspect-ratio:1;min-height:0;padding:0;border:0;border-radius:4px;background:var(--c);transition:background .4s;position:relative}
+.heads button:hover,.heads button:focus-visible{outline:3px solid var(--ink);outline-offset:1px;z-index:1}
+.heads button.true::after{content:"";position:absolute;inset:0;margin:auto;width:42%;height:42%;border-radius:50%;background:#0f2b40;border:2px solid #fff}
+.info{min-height:78px;margin-top:14px}
+.shotlink{display:block;background:#fff;border-radius:18px;border:1px solid var(--line);padding:10px;text-decoration:none}
+.shotlink+figcaption{margin-top:10px}
+.toy .bars{margin-top:6px}
+.toy .meta{margin-top:14px}
 @media(max-width:860px){.feat{grid-template-columns:minmax(0,1fr)}.feat>div:first-child{position:static}.hundred{gap:4px}}
 </style>
 <main>
-<section class="band" id="projects"><div class="in">
+<section class="band" id="projects" style="padding-top:0"><div class="in">
+<h2>Projects</h2>
+<p class="lede">Four projects. Each one has something to try here and a longer write-up with the method, the numbers and what the result doesn't show.</p>
 
 <article class="feat">
 <div>
-<h2>It copied the style. It copied the facts too.</h2>
+<h3>It copied the style. It copied the facts too.</h3>
 <p>Email assistants show a model your old emails so the reply sounds like you. We tested 900 real Enron emails to see how often a name, date or number from an old email slips into the new reply.</p>
 <p>With similar old emails it went from 3.4% to 15.2% of replies. A bigger model did it twice as often, which is the opposite of what we predicted. Hiding names and numbers fixed most of it and kept 88% of the style gain.</p>
 <p class="meta">With a classmate. NLP final project, NYU, Fall 2026. Python, vLLM, gpt-oss 20B and 120B, Sentence-BERT, spaCy.</p>
+<a class="read" href="email-study.html">Read the case study</a>
 <div class="links"><a href="https://github.com/tiwari-adarsh0830/borrowed-style-borrowed-facts">Code and results</a></div>
 </div>
 <div>
@@ -141,7 +171,7 @@ h1{font-size:clamp(46px,7vw,84px);line-height:.95;letter-spacing:-.03em}
 <div class="mail new"><b>The model's reply to the new email</b><div id="mOut"></div></div>
 <div class="row"><button type="button" id="reveal" aria-pressed="false">Show what it copied</button></div>
 </div>
-<div class="toy" style="margin-top:16px">
+<div class="toy">
 <p class="ask">Now 100 replies. What does the model get to see?</p>
 <div class="row" id="sees"></div>
 <div class="hundred" id="hundred" aria-hidden="true"></div>
@@ -150,108 +180,153 @@ h1{font-size:clamp(46px,7vw,84px);line-height:.95;letter-spacing:-.03em}
 </div>
 </article>
 
-<style>
-.heads{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin-top:18px}
-.heads button{aspect-ratio:1;min-height:0;padding:0;border:0;border-radius:4px;background:var(--c);transition:background .4s;position:relative}
-.heads button:hover,.heads button:focus-visible{outline:3px solid var(--ink);outline-offset:1px;z-index:1}
-.heads button.true::after{content:"";position:absolute;inset:0;margin:auto;width:42%;height:42%;border-radius:50%;background:#0f2b40;border:2px solid #fff}
-.info{min-height:78px;margin-top:14px}
-</style>
-<article class="feat second">
+<article class="feat">
 <div>
-<h2>Ask a model why, and the answer depends on how you ask</h2>
+<h3>Ask a model why, and the answer depends on how you ask</h3>
 <p>GPT-2 reads something like "John and Mary went to the store. John gave a drink to" and answers Mary. Which of its 144 attention heads did that? Three common methods give three different answers.</p>
 <p>So we switched heads off one by one and watched what broke. We built a tool to compare each method against that. Attention, the one people look at most, matched worst in our main setup, and part of the reason is that people read it in the wrong place.</p>
 <p class="meta">With a classmate. Visualization for ML final project, NYU, Fall 2026. PyTorch, TransformerLens, D3.</p>
+<a class="read" href="explanations.html">Read the case study</a>
 <div class="links"><a href="https://tiwari-adarsh0830.github.io/where-explanations-disagree/">Open the full tool</a><a href="https://github.com/tiwari-adarsh0830/where-explanations-disagree">Code</a></div>
 </div>
+<div>
 <div class="toy">
 <p class="ask">Which heads mattered? Pick a method.</p>
 <div class="row" id="methods"></div>
-<div class="heads" id="heads"></div>
-<div class="row"><button type="button" id="truth" aria-pressed="false">Mark the 10 that really mattered</button></div>
+<canvas class="cube" id="cube" tabindex="0" role="img" aria-label="The 144 attention heads of GPT-2 small as bars, in 12 rows of 12. Taller bars are heads the chosen method ranks higher. Arrow keys turn it. The flat view gives the same data as buttons."></canvas>
+<div class="heads" id="heads" hidden></div>
+<div class="row"><button type="button" id="truth" aria-pressed="false">Mark the 10 that really mattered</button><button type="button" id="flat" aria-pressed="false">Flat view</button></div>
 <div class="say"><span class="big" id="hit"></span><span class="meta" id="hitText"></span></div>
-<p class="meta info" id="info">Each square is one attention head. Rows are the 12 layers, top to bottom. Redder means the method ranks it higher. Hover or tap one.</p>
+<p class="meta info" id="info">Each bar is one attention head, in 12 rows for the 12 layers. Taller and redder means the method ranks it higher. Drag to turn it. Hover or tap a bar.</p>
+</div>
+<figure>
+<a class="shotlink" href="https://tiwari-adarsh0830.github.io/where-explanations-disagree/"><img src="img/tool-two.webp" width="1268" height="774" alt="Two charts from the tool. Each joins a head's rank when it is switched off, on the left, to its rank under one method, on the right. For attention most lines cross steeply. For attribution patching most stay close to level."></a>
+<figcaption class="meta">From the tool we built. Each line is one attention head, from its rank when switched off to its rank under a method. Attention on the left, attribution patching on the right. Steep lines are disagreements.</figcaption>
+</figure>
+</div>
+</article>
+
+<article class="feat">
+<div>
+<h3>Books, from 223 million interactions</h3>
+<p>Recommenders in Spark on 876 thousand Goodreads readers. What people read was far more useful than how they rated it. A model trained on ratings alone scored close to zero.</p>
+<p>The best model only just beat the reading-only one, and their error ranges overlap.</p>
+<p class="meta">With a classmate. Big Data capstone, NYU, Spring 2026. PySpark, ALS, MinHash LSH, Dataproc.</p>
+<a class="read" href="goodreads.html">Read the case study</a>
+<div class="links"><a href="https://github.com/tiwari-adarsh0830/goodreads-recommender">Code</a></div>
+</div>
+<div>
+<div class="toy">
+<p class="ask">How good are the top 100 picks?</p>
+<div class="bars">
+<div class="b"><span>Ratings only<em>about 0</em></span><i style="--w:0%"></i></div>
+<div class="b"><span>Most popular books<em>0.032</em></span><i style="--w:42%"></i></div>
+<div class="b"><span>What people read<em>0.074</em></span><i style="--w:97%"></i></div>
+<div class="b top"><span>Reading, ratings and reviews combined<em>0.076</em></span><i style="--w:100%"></i></div>
+</div>
+<p class="meta">Ranking score on held-out books, MAP@100. Trained models scored on about 22 thousand users, the popular list on everyone.</p>
+</div>
+<div class="toy">
+<p class="ask">Is the best one really better?</p>
+<div class="scroll"><svg viewBox="0 0 720 170" role="img" aria-label="Two horizontal ranges on a shared axis from 0.070 to 0.080. Reading only: 0.0715 to 0.0764, centre 0.0737. Combined: 0.0740 to 0.0788, centre 0.0765. The ranges overlap between 0.0740 and 0.0764.">
+<rect x="304" y="18" width="134.4" height="104" fill="var(--coral)" opacity=".18"/>
+<g stroke="var(--line)"><line x1="80" y1="122" x2="640" y2="122"/><line x1="80" y1="118" x2="80" y2="126"/><line x1="220" y1="118" x2="220" y2="126"/><line x1="360" y1="118" x2="360" y2="126"/><line x1="500" y1="118" x2="500" y2="126"/><line x1="640" y1="118" x2="640" y2="126"/></g>
+<g text-anchor="middle"><text class="q" x="80" y="144">0.0700</text><text class="q" x="220" y="144">0.0725</text><text class="q" x="360" y="144">0.0750</text><text class="q" x="500" y="144">0.0775</text><text class="q" x="640" y="144">0.0800</text></g>
+<g stroke="var(--bar)" stroke-width="5" stroke-linecap="round"><line x1="164" y1="52" x2="438.4" y2="52"/></g><circle cx="287.2" cy="52" r="8" fill="var(--bar)"/>
+<text x="164" y="36">What people read</text>
+<g stroke="var(--coral)" stroke-width="5" stroke-linecap="round"><line x1="304" y1="96" x2="572.8" y2="96"/></g><circle cx="444" cy="96" r="8" fill="var(--coral)"/>
+<text x="580" y="84" text-anchor="end">Reading weighted by rating, plus reviews</text>
+<text class="q" x="371" y="164" text-anchor="middle">The shaded band is where the two ranges overlap.</text>
+</svg></div>
+<p class="meta">The range each score could plausibly fall in, from 500 resamples of a 1% sample of readers. They overlap.</p>
+</div>
+</div>
+</article>
+
+<article class="feat">
+<div>
+<h3>A trader that trains in a fake market</h3>
+<p>One agent learns to trade five linked assets while another sets it harder and harder markets. Training collapsed at first. I traced it to how we measured difficulty and fixed it.</p>
+<p>The result here is the fix, not the trading. A plain momentum strategy scored about 1.03 in the same simulator.</p>
+<p class="meta">Built with a classmate. Reinforcement learning project, NYU, Spring 2026. PyTorch, Gymnasium, custom PPO.</p>
+<a class="read" href="simulator.html">Read the case study</a>
+<div class="links"><a href="https://github.com/heyy-ishan/Adversial-teacher-student-Market-Simulation">Code</a></div>
+</div>
+<div>
+<div class="toy">
+<p class="ask">Sharpe ratio while training, before and after the fix</p>
+<div class="bars">
+<div class="b"><span>Before the fix<em>-0.04</em></span><i style="--w:0%"></i></div>
+<div class="b top"><span>After the fix<em>1.15</em></span><i style="--w:100%"></i></div>
+</div>
+<p class="meta">One run each, same seed, 5,000 rounds, simulated only.</p>
+</div>
+<div class="toy">
+<p class="ask">What the bug was</p>
+<div class="scroll"><svg viewBox="0 0 720 250" role="img" aria-label="Two sketches. Before: the difficulty target rises in a straight line while the student's ability rises, stalls and falls away from it. After: the target follows a little above the student's ability the whole way.">
+<g stroke="var(--line)"><line x1="40" y1="200" x2="330" y2="200"/><line x1="40" y1="40" x2="40" y2="200"/><line x1="400" y1="200" x2="690" y2="200"/><line x1="400" y1="40" x2="400" y2="200"/></g>
+<text x="40" y="24">Before</text><text x="400" y="24">After</text>
+<text class="q" x="185" y="222" text-anchor="middle">Training time</text><text class="q" x="545" y="222" text-anchor="middle">Training time</text>
+<path d="M40 150 L330 50" fill="none" stroke="var(--coral)" stroke-width="4" stroke-linecap="round"/>
+<path d="M40 180 C100 150 140 120 175 122 C215 124 250 160 330 196" fill="none" stroke="var(--bar)" stroke-width="4" stroke-linecap="round"/>
+<text x="322" y="42" text-anchor="end">Difficulty target</text><text x="96" y="186">Student</text>
+<path d="M400 150 C470 118 520 104 560 100 C610 95 650 78 690 62" fill="none" stroke="var(--coral)" stroke-width="4" stroke-linecap="round"/>
+<path d="M400 180 C470 148 520 134 560 130 C610 125 650 108 690 92" fill="none" stroke="var(--bar)" stroke-width="4" stroke-linecap="round"/>
+<text x="682" y="52" text-anchor="end">Difficulty target</text><text x="682" y="130" text-anchor="end">Student</text>
+<text class="q" x="360" y="244" text-anchor="middle">A sketch of the mechanism. These lines are not measured data.</text>
+</svg></div>
+<p class="meta">The difficulty target rose with the clock even when the student was falling behind. The fix ties it to the student.</p>
+</div>
 </div>
 </article>
 </div></section>
 
 <style>
-.trio{padding-top:0}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:clamp(24px,3vw,40px)}
-.card{border-radius:18px;padding:clamp(20px,2.2vw,30px);display:flex;flex-direction:column;color:#0f2537;transition:transform .25s}
-.card:hover{transform:translateY(-5px)}
-.card a{color:inherit}
-.card .big{font-size:clamp(50px,5.4vw,72px);letter-spacing:-.03em}
-.card .big+p{font-weight:600;margin-top:4px;min-height:3.1em}
-.card h3{margin-top:22px}
-.card h3+p{margin-top:10px;margin-bottom:18px}
-.card .meta{color:inherit;margin-top:auto}
-.b{margin:0 0 10px;font-size:15px;line-height:1.35}
-.b span{display:flex;justify-content:space-between;gap:10px}
-.b i{display:block;height:14px;border-radius:3px;margin-top:3px;background:currentColor;opacity:.3;width:max(var(--w),3px);transform-origin:left;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
-.b.top i{opacity:1}.b.top{font-weight:700}
-.wait .b i{transform:scaleX(0)}
-.bars{margin-bottom:14px}
-@media(max-width:960px){.cards{grid-template-columns:minmax(0,1fr)}.card .big+p{min-height:0}}
-</style>
-<section class="band trio"><div class="in">
-<h2>Two more</h2>
-<div class="cards" id="cards">
-<article class="card" style="background:#ff9c7f">
-<div class="big">2.4x</div><p>better than recommending the most popular books</p>
-<h3>Books, from 223M interactions</h3>
-<p>Recommenders in Spark on 876 thousand Goodreads readers. What people read was far more useful than how they rated it. The best model only just beat the reading-only one, and their error ranges overlap.</p>
-<div class="bars" data-b='[["Ratings only","about 0",0],["Most popular","0.032",42],["Reading only","0.074",97],["All combined","0.076",100,1]]'></div>
-<p class="meta">Ranking score, MAP@100. Trained models scored on about 22 thousand users, the popular list on everyone. With a classmate, Spring 2026. <a href="https://github.com/tiwari-adarsh0830/goodreads-recommender">Code</a></p>
-</article>
-<article class="card" style="background:#8fd0de">
-<div class="big">1.15</div><p>Sharpe while training, up from -0.04 before I fixed the bug</p>
-<h3>A trader that trains in a fake market</h3>
-<p>One agent learns to trade five linked assets while another sets it harder and harder markets. Training collapsed at first. I traced it to how we measured difficulty and fixed it.</p>
-<div class="bars" data-b='[["Before the fix","-0.04",0],["After the fix","1.15",100,1]]'></div>
-<p class="meta">One run each, simulated only. A plain momentum strategy scored about 1.03, so the result here is the fix, not the trading. Built with a classmate, Spring 2026. <a href="https://github.com/heyy-ishan/Adversial-teacher-student-Market-Simulation">Code</a></p>
-</article>
-</div></div></section>
-
-<style>
-.work{background:#0f2b40;color:#fff}
+.workband{background:#0f2b40;color:#fff}
 .job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px clamp(24px,5vw,72px);padding-block:32px;border-top:1px solid #35576e}
 .job:first-of-type{margin-top:clamp(26px,4vw,44px)}
 .job small{display:block;font-size:16px;line-height:1.5;color:#b9ced9;margin-top:6px}
 .job ul{margin:0;padding:0;list-style:none;max-width:42em}
 .job li+li{margin-top:12px}
 .job li b{color:var(--lamp);font-weight:700}
+.flow{list-style:none;display:flex;flex-wrap:wrap;gap:8px 0;margin:18px 0 0;padding:0;max-width:none}
+.job .flow li{margin:0;background:#1a4159;padding:9px 14px 9px 26px;font-size:15px;line-height:1.25;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%,12px 50%);display:flex;align-items:center;min-height:44px}
+.job .flow li:first-child{clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%);padding-left:14px;border-radius:6px 0 0 6px}
+.job .flow li:last-child{background:var(--lamp);color:#0f2537;font-weight:700}
 @media(max-width:820px){.job{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band work" id="experience"><div class="in">
+<section class="band workband" id="experience"><div class="in">
 <h2>Where I've worked</h2>
-<div class="job"><div><h3>26North Partners</h3><small>Risk Management Intern<br>New York, Jun to Dec 2026</small></div><ul>
+<div class="job"><div><h3>26North Partners</h3><small>Risk Management Intern<br>New York, Jun to Dec 2026</small></div><div><ul>
 <li><b>Regulatory reporting.</b> I automated regulatory report templates for insurance portfolios in Python and Snowflake. I turned the rules into code and built the checks that catch bad or missing data.</li>
 <li><b>Pricing data.</b> I reviewed historical pricing and valuation data and built automated checks around it.</li>
-<li><b>Document extraction.</b> I built a pipeline on the Claude API that pulls fields out of valuation templates, with a record of where every field came from.</li></ul></div>
+<li><b>Document extraction.</b> I built a pipeline on the Claude API that pulls fields out of valuation templates, with a record of where every field came from.</li></ul>
+<ol class="flow" aria-label="The document extraction pipeline, in order"><li>Valuation templates</li><li>Extraction on the Claude API</li><li>Checks</li><li>Fields, each with its source on record</li></ol>
+</div></div>
 <div class="job"><div><h3>NYU Stern</h3><small>Research Assistant, Prof. Arpit Gupta<br>New York, since Apr 2026</small></div><ul>
 <li><b>Mortgage prepayment.</b> I model when US homeowners pay off their loans early, and what that does to mortgage bond prices. It uses Fannie Mae loan data and a Transformer trained on NYU's computing cluster. The research is still going, so no results here yet.</li></ul></div>
-<div class="job"><div><h3>ICICI Bank</h3><small>Credit Modeling Analyst<br>Mumbai, Jun 2023 to May 2025</small></div><ul>
+<div class="job"><div><h3>ICICI Bank</h3><small>Credit Modeling Analyst<br>Mumbai, Jun 2023 to May 2025</small></div><div><ul>
 <li><b>Credit loss models.</b> I deployed and back-tested default, loss and exposure models on a $50B+ mortgage portfolio, under IFRS 9, CECL and Basel III.</li>
-<li><b>Data pipeline.</b> I brought 24 product datasets into one SQL and Python pipeline with automatic checks. It cut turnaround time by 93%.</li></ul></div>
+<li><b>Data pipeline.</b> I brought 24 product datasets into one SQL and Python pipeline with automatic checks. It cut turnaround time by 93%.</li></ul>
+<ol class="flow" aria-label="The data pipeline, in order"><li>24 product datasets</li><li>One SQL and Python pipeline</li><li>Automatic checks</li><li>93% faster turnaround</li></ol>
+</div></div>
 <div class="job"><div><h3>NYU Center for Data Science</h3><small>Grader and proctor, Prof. Pascal Wallisch<br>New York, Fall 2026</small></div><ul>
 <li><b>Principles of Data Science II.</b> About 160 students. I graded the capstone videos and helped run the exams.</li></ul></div>
 </div></section>
 
 <style>
 .two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(44px,6vw,88px)}
-dl{margin:26px 0 0}
-dt{font:700 20px/1.25 Gabarito,sans-serif;padding-top:18px;border-top:1px solid var(--line)}
-dd{margin:4px 0 18px;color:var(--soft)}
+dl.plain{margin:26px 0 0}
+dl.plain dt{font:700 20px/1.25 Gabarito,sans-serif;padding-top:18px;border-top:1px solid var(--line)}
+dl.plain dd{margin:4px 0 18px;color:var(--soft)}
 @media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="education"><div class="in two">
-<div><h2>Education</h2><dl>
+<div><h2>Education</h2><dl class="plain">
 <dt>New York University</dt><dd>MS in Data Science, expected May 2027</dd>
 <dt>Indian Institute of Technology Roorkee</dt><dd>MS in Mathematics, 2021 to 2023. All India Rank 189 in the IIT JAM 2021 entrance exam.</dd>
 <dt>University of Delhi</dt><dd>BSc (Honors) in Mathematics, 2018 to 2021</dd></dl></div>
-<div><h2>What I use</h2><dl>
+<div><h2>What I use</h2><dl class="plain">
 <dt>Languages and data</dt><dd>Python, SQL, R, Snowflake, Spark, PostgreSQL</dd>
 <dt>Modeling</dt><dd>PyTorch, scikit-learn, XGBoost, LightGBM, survival models, credit loss models</dd>
 <dt>Language models</dt><dd>Retrieval, evaluation, LoRA, vLLM, Claude API</dd></dl></div>
@@ -274,143 +349,7 @@ dd{margin:4px 0 18px;color:var(--soft)}
 <div class="links"><a href="https://www.linkedin.com/in/adarsh-tiwari-3a055422b/">LinkedIn</a><a href="https://github.com/tiwari-adarsh0830">GitHub</a><a href="https://tinyurl.com/3sx9wk58">Resume</a><a href="#top">Back to top</a></div>
 </div></footer>
 
-<script>
-{
-const $=id=>document.getElementById(id);
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-
-/* ---------- 1. The city: one window is one loan ---------- */
-const city=$('city'),ctx=city.getContext('2d'),still=document.createElement('canvas');
-let W,H,ground,loans=[],month=0,playing=!calm,seen=true,hold=0;
-const seeded=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-const bell=r=>(r()+r()+r()+r()-2)*1.2;
-
-function build(){
- const box=city.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2),r=seeded(21);
- W=box.width;H=box.height;
- for(const c of [city,still]){c.width=W*dpr;c.height=H*dpr}
- ctx.setTransform(dpr,0,0,dpr,0,0);
- const s=still.getContext('2d');s.setTransform(dpr,0,0,dpr,0,0);
- ground=$('panel').getBoundingClientRect().top-box.top;
- const textEnd=$('sky').getBoundingClientRect().top-box.top,wide=W>820;
- const roof=x=>{const low=ground-textEnd-14;if(!wide)return low;const k=Math.min(1,Math.max(0,(x/W-.5)/.12));return low+(ground*.84-low)*k};
- let g=s.createLinearGradient(0,0,0,ground);
- g.addColorStop(0,'#0f2b40');g.addColorStop(.42,'#1f5a73');g.addColorStop(.74,'#c98a7c');g.addColorStop(1,'#ffbd8c');
- s.fillStyle=g;s.fillRect(0,0,W,ground);
- const sx=W*(wide?.66:.7),sy=ground-(wide?70:44),R=wide?120:70;
- g=s.createRadialGradient(sx,sy,R*.6,sx,sy,R*3.4);g.addColorStop(0,'rgba(255,214,160,.75)');g.addColorStop(1,'rgba(255,190,140,0)');
- s.fillStyle=g;s.fillRect(0,0,W,ground);
- s.fillStyle='#ffe3b8';s.beginPath();s.arc(sx,sy,R,0,7);s.fill();
- for(const [col,f,a,b] of [['#8d7c86',.55,26,60],['#4d6476',.76,34,78]])
-  for(let x=-20;x<W;){const w=a+r()*(b-a),h=roof(x+w/2)*f*(.45+.55*r());s.fillStyle=col;s.fillRect(x,ground-h,w+1,h);if(r()<.16)s.fillRect(x+w/2-1,ground-h-22,2,22);x+=w}
- loans=[];
- for(let x=-14;x<W;){
-  const cols=5+Math.floor(r()*6),w=cols*10+9,h=roof(x+w/2)*(.34+.66*Math.pow(r(),1.15)),top=ground-h,step=r()<.35&&h>150?26:0;
-  s.fillStyle='#102f44';s.fillRect(x,top+step,w,h-step);
-  if(step){s.fillRect(x+w*.22,top,w*.56,step+1);s.fillRect(x+w/2-1.5,top-34,3,34)}
-  s.fillStyle='#1c4560';s.fillRect(x,top+step,3,h-step);
-  for(let y=top+step+10;y<ground-12;y+=13)for(let i=0;i<cols;i++){
-   const px=x+6+i*10;
-   s.fillStyle='#0b2233';s.fillRect(px,y,6,8);
-   if(px>0&&px<W-6&&r()<.72)loans.push({x:px,y,c:6.1+bell(r)*.75,t:r()*3|0,s:0,f:0});
-  }
-  x+=w+3+r()*7;
- }
- s.fillStyle='#17394e';s.fillRect(0,ground,W,H-ground);
-}
-
-function reset(){month=0;hold=0;for(const l of loans){l.s=0;l.f=0}}
-const rate=$('rate');
-/* toy hazard: a base rate plus an S-curve in how much a borrower would save */
-const leave=save=>.002+.045/(1+Math.exp(-(save-1.1)*2.8));
-function step(){
- if(month>=120){if(++hold>18)reset();return}
- month++;const now=+rate.value;
- for(const l of loans){if(l.f)l.f--;if(l.s)continue;if(Math.random()<leave(l.c-now)){l.s=1;l.f=3}else if(Math.random()<.0005){l.s=2;l.f=3}}
-}
-const lamps=['#ffe3a3','#ffd98a','#ffc56b'];
-function draw(){
- ctx.drawImage(still,0,0,W,H);
- let paid=0,bad=0;
- for(let k=0;k<3;k++){ctx.fillStyle=lamps[k];for(const l of loans)if(!l.s&&l.t===k)ctx.fillRect(l.x,l.y,6,8)}
- for(const l of loans)if(l.s){if(l.s===1)paid++;else bad++;
-  if(l.f&&l.s===1){ctx.fillStyle='#fff';ctx.fillRect(l.x-1,l.y-1,8,10)}
-  else if(l.s===2){ctx.fillStyle='#ff4b3a';ctx.fillRect(l.x,l.y,6,8)}}
- const d=devicePixelRatio>2?2:devicePixelRatio||1,h=H-ground,src=Math.min(ground,h*1.7);
- ctx.save();ctx.globalAlpha=.34;ctx.translate(0,2*ground);ctx.scale(1,-1);
- ctx.drawImage(city,0,(ground-src)*d,W*d,src*d,0,ground-h,W,h);ctx.restore();
- const g=ctx.createLinearGradient(0,ground,0,H);g.addColorStop(0,'rgba(15,43,64,.25)');g.addColorStop(.55,'rgba(15,43,64,.86)');g.addColorStop(1,'#0f2b40');
- ctx.fillStyle=g;ctx.fillRect(0,ground,W,h);
- $('nOpen').textContent=(loans.length-paid-bad).toLocaleString('en-US');
- $('nPaid').textContent=paid.toLocaleString('en-US');$('nDef').textContent=bad;
- $('month').textContent=month>=120?'10 years later':'Month '+month;
-}
-let last=0;
-function loop(t){if(playing&&seen&&!document.hidden&&t-last>210){last=t;step();draw()}requestAnimationFrame(loop)}
-const label=()=>{$('play').textContent=playing?'Pause':'Play'};
-rate.addEventListener('input',()=>{$('rateOut').textContent=(+rate.value).toFixed(1)+'%';if(month>=120)reset();if(!playing&&!calm){playing=true;label()}if(calm){reset();for(let i=0;i<60;i++)step()}draw()});
-$('play').addEventListener('click',()=>{playing=!playing;label()});
-$('again').addEventListener('click',()=>{reset();if(!calm){playing=true;label()}draw()});
-new IntersectionObserver(e=>{seen=e[0].isIntersecting}).observe(city);
-let wasW=0,timer;
-function fit(){const b=city.getBoundingClientRect();if(Math.abs(b.width-wasW)<2&&Math.abs(b.height-(H||0))<60)return;wasW=b.width;build();reset();for(let i=0;i<(calm?36:6);i++)step();draw()}
-addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(fit,150)});
-fit();label();(document.fonts?.ready||Promise.resolve()).then(()=>{wasW=0;fit()});requestAnimationFrame(loop);
-
-/* ---------- 2. Spot what it copied (real cases from the study) ---------- */
-const cases=[
- {n:'A meeting',i:'Lynn, let me know when you can meet next week to discuss these issues.',
-  o:'I would like to meet with a member from each team {a|Friday, September 14, at 2:00} to review your teams schedule &hellip; We can meet {b|in my office}.',
-  r:"I'm available to meet next week on {a|Friday, September 14 at 2:00 pm} {b|in my office}."},
- {n:'A contract',i:'Please review the attached guaranty for Sprague Energy. I have made some changes, but need your approval.',
-  o:'{a|governing law in paragraph 9 needs to be Texas} &hellip; Subject to this one change, {b|I approve this agreement}.',
-  r:"It looks good overall, but the {a|governing law in paragraph 9 should be Texas}. If that's acceptable, {b|I approve the agreement}."},
- {n:'A day off',i:'(A memo saying some documents are now online.)',
-  o:"Since {a|I am out of the office Friday}, would you please {b|work with Donna on the bullets} we want in {c|Shelley's weekly report}.",
-  r:"{a|I'm out of the office this Friday}, so please {b|coordinate with Donna on the bullets} we need for {c|Shelley's weekly report}."}];
-const paint=t=>t.replace(/\{(\w)\|(.*?)\}/g,'<span data-k="$1">$2</span>');
-const spot=$('spot'),reveal=$('reveal');
-function setReveal(v){spot.classList.toggle('show',v);reveal.setAttribute('aria-pressed',v);reveal.textContent=v?'Hide what it copied':'Show what it copied'}
-function openCase(k){const c=cases[k];$('mIn').textContent=c.i;$('mOld').innerHTML=paint(c.o);$('mOut').innerHTML=paint(c.r);[...$('cases').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===k));setReveal(false)}
-$('cases').innerHTML=cases.map(c=>`<button type="button">${c.n}</button>`).join('');
-[...$('cases').children].forEach((b,k)=>b.addEventListener('click',()=>openCase(k)));
-reveal.addEventListener('click',()=>setReveal(!spot.classList.contains('show')));
-const pair=e=>{const k=e.target.dataset?.k;spot.querySelectorAll('[data-k]').forEach(s=>s.classList.toggle('on',!!k&&s.dataset.k===k))};
-spot.addEventListener('pointerover',pair);spot.addEventListener('click',pair);
-openCase(0);
-
-/* ---------- 3. One hundred replies (gpt-oss 20B, five old emails) ---------- */
-const sees=[['No old emails',3.4],['Random old emails',7.8],['Similar old emails',15.2],['Similar, details hidden',3.5]];
-const order=(()=>{const r=seeded(5),a=[...Array(100).keys()];for(let i=99;i>0;i--){const j=r()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a})();
-$('hundred').innerHTML='<i></i>'.repeat(100);
-$('sees').innerHTML=sees.map(s=>`<button type="button">${s[0]}</button>`).join('');
-function look(k){const n=Math.round(sees[k][1]);order.forEach((p,i)=>$('hundred').children[p].classList.toggle('hit',i<n));$('pct').textContent=sees[k][1]+'%';[...$('sees').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===k))}
-[...$('sees').children].forEach((b,k)=>b.addEventListener('click',()=>look(k)));look(2);
-
-/* ---------- 4. Attention heads: rank under each method, from per_head_scores.csv ---------- */
-/* layer 0 head 0 first: [attention, logit attribution, attribution patching, switching off, role] */
-const heads=[[31,65,112,114,""],[129,73,34,26,"Duplicate token"],[55,113,139,136,""],[136,137,46,102,""],[109,108,40,56,""],[98,129,29,41,""],[32,41,26,34,""],[88,126,86,128,""],[92,140,69,76,""],[44,70,73,62,""],[48,34,43,19,""],[36,64,134,126,""],[101,144,44,54,""],[61,100,135,142,""],[40,42,117,117,""],[53,88,123,98,""],[35,93,101,112,""],[78,138,84,141,""],[60,109,79,82,""],[39,86,60,100,""],[47,55,105,116,""],[50,94,128,137,""],[33,51,125,120,""],[121,123,113,99,""],[79,46,143,132,""],[52,99,76,75,""],[137,95,131,35,"Previous token"],[106,97,144,131,""],[130,127,64,85,""],[124,84,78,84,""],[71,130,39,42,""],[54,69,74,67,""],[138,38,130,138,""],[111,72,100,88,""],[51,44,47,53,""],[67,101,71,64,""],[125,58,13,8,"Duplicate token"],[117,141,68,72,""],[139,135,77,93,""],[140,74,52,61,""],[102,66,41,39,""],[62,75,82,95,""],[107,62,54,40,""],[141,119,115,66,""],[142,80,96,96,""],[126,79,102,110,""],[112,82,30,36,""],[131,52,124,121,""],[143,61,63,68,""],[118,107,85,94,""],[64,102,106,113,""],[103,98,27,21,""],[93,87,56,50,""],[127,89,140,143,""],[94,92,48,47,""],[105,45,129,32,""],[91,81,99,86,""],[99,124,91,90,""],[97,115,141,139,""],[144,47,33,12,"Previous token"],[108,91,70,111,""],[132,96,89,129,""],[96,103,103,83,""],[72,57,83,79,""],[116,85,61,69,""],[73,114,10,3,"Induction"],[133,111,37,31,""],[128,134,138,140,""],[82,104,92,20,""],[70,76,24,15,""],[83,36,21,30,""],[95,53,95,135,""],[75,25,16,17,""],[104,112,28,33,""],[59,59,67,60,""],[63,83,118,104,""],[58,117,137,103,""],[74,48,122,74,""],[80,131,17,25,""],[81,142,55,51,""],[123,71,94,119,""],[89,120,8,7,"Induction"],[85,139,65,63,""],[119,136,62,80,""],[134,78,80,77,""],[90,110,23,22,""],[115,121,142,144,""],[69,13,9,9,"S-inhibition"],[113,132,88,89,""],[77,28,36,43,""],[49,60,133,105,""],[76,106,42,46,""],[114,49,45,52,""],[57,11,5,6,"S-inhibition"],[86,90,107,108,""],[43,63,57,70,""],[84,37,119,122,""],[87,143,127,124,""],[28,26,35,44,""],[15,30,108,92,""],[120,54,97,106,""],[65,43,75,59,""],[42,19,1,2,"S-inhibition"],[135,122,72,71,""],[45,24,50,57,""],[56,50,109,109,""],[23,10,4,5,"S-inhibition"],[29,27,110,130,""],[9,12,59,73,"Backup name mover"],[38,77,90,101,""],[13,17,66,81,""],[110,33,20,24,""],[18,29,22,28,""],[34,23,31,38,""],[4,3,11,10,"Name mover"],[25,16,14,13,"Backup name mover"],[10,21,114,65,""],[2,1,7,14,"Name mover"],[122,118,132,133,""],[26,35,120,127,""],[5,5,6,11,"Name mover"],[6,9,19,23,"Backup name mover"],[11,14,38,45,"Backup name mover"],[12,39,126,125,""],[27,128,98,107,""],[100,133,136,134,""],[8,7,15,18,"Backup name mover"],[1,2,2,1,"Negative name mover"],[46,125,93,97,""],[41,31,49,48,""],[7,6,18,27,"Backup name mover"],[21,40,116,118,""],[24,56,53,55,""],[17,116,87,78,""],[19,8,12,16,"Backup name mover"],[68,22,51,49,""],[22,105,81,87,""],[20,32,111,123,""],[16,15,25,29,""],[30,68,121,115,""],[66,18,58,58,""],[14,67,32,37,"Backup name mover"],[3,4,3,4,"Negative name mover"],[37,20,104,91,""]];
-const ways=[['Attention',.17],['Logit attribution',.36],['Attribution patching',.88]];
-const shade=k=>`color-mix(in oklab,var(--hot) ${Math.round(100*Math.pow(1-(k-1)/143,3))}%,var(--cold))`;
-$('heads').innerHTML=heads.map((h,i)=>`<button type="button" aria-label="Layer ${i/12|0}, head ${i%12}" class="${h[3]<=10?'t':''}"></button>`).join('');
-$('methods').innerHTML=ways.map(w=>`<button type="button">${w[0]}</button>`).join('');
-let way=0;
-function method(k){way=k;[...$('heads').children].forEach((b,i)=>b.style.setProperty('--c',shade(heads[i][k])));
- [...$('methods').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===k));
- const n=heads.filter(h=>h[k]<=10&&h[3]<=10).length;$('hit').textContent=n+' of 10';
- $('hitText').textContent=`of its top heads were in the real top 10. Agreement across all 144 heads: ${ways[k][1].toFixed(2)}, where 1 is perfect.`+(k===2?' It is built to approximate this same test, so a high score is expected.':'')}
-[...$('methods').children].forEach((b,k)=>b.addEventListener('click',()=>method(k)));
-$('truth').addEventListener('click',()=>{const v=$('truth').getAttribute('aria-pressed')!=='true';$('truth').setAttribute('aria-pressed',v);document.querySelectorAll('#heads .t').forEach(b=>b.classList.toggle('true',v))});
-const tell=e=>{const i=[...$('heads').children].indexOf(e.target);if(i<0)return;const h=heads[i];
- $('info').textContent=`Layer ${i/12|0}, head ${i%12}${h[4]?' ('+h[4].toLowerCase()+')':''}. ${ways[way][0]} ranks it ${h[way]} of 144. Switching it off ranks it ${h[3]}.`};
-for(const t of ['pointerover','focusin','click'])$('heads').addEventListener(t,tell);
-method(0);
-
-/* ---------- 5. Bars on the cards, copy button ---------- */
-document.querySelectorAll('.bars').forEach(b=>{b.innerHTML=JSON.parse(b.dataset.b).map(([l,v,w,t])=>`<div class="b${t?' top':''}"><span>${l}<em style="font-style:normal">${v}</em></span><i style="--w:${w}%"></i></div>`).join('')});
-if(!calm&&'IntersectionObserver'in window){const c=$('cards');if(c.getBoundingClientRect().top>innerHeight){c.classList.add('wait');const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){c.classList.remove('wait');io.disconnect()}},{rootMargin:'0px 0px -10% 0px'});io.observe(c)}}
-$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('at7095@nyu.edu');$('copy').textContent='Copied'}catch{$('copy').textContent='Select it above to copy'}setTimeout(()=>{$('copy').textContent='Copy email'},2200)});
-}
-</script>
+<script src="heads.js"></script>
+<script src="home.js"></script>
 </body>
 </html>
