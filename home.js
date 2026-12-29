@@ -18,7 +18,9 @@ function build(){
  const s=still.getContext('2d');s.setTransform(dpr,0,0,dpr,0,0);
  ground=$('panel').getBoundingClientRect().top-box.top;
  const textEnd=$('sky').getBoundingClientRect().top-box.top,wide=W>820;
- const roof=x=>{const low=ground-textEnd-14;if(!wide)return low;const k=Math.min(1,Math.max(0,(x/W-.5)/.12));return low+(ground*.84-low)*k};
+ /* tall towers start clear of the intro text, with room for the camera to slide */
+ const tallFrom=Math.max(W*.5,document.querySelector('.intro p').getBoundingClientRect().right-box.left+REACH+SWAY+64);
+ const roof=x=>{const low=ground-textEnd-14;if(!wide)return low;const k=Math.min(1,Math.max(0,(x-tallFrom)/(W*.12)));return low+(ground*.84-low)*k};
  /* sky, sun and water never move, so they are painted once */
  let g=s.createLinearGradient(0,0,0,ground);
  g.addColorStop(0,'#0f2b40');g.addColorStop(.42,'#1f5a73');g.addColorStop(.74,'#c98a7c');g.addColorStop(1,'#ffbd8c');

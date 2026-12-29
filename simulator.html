@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="A trader that trains in a fake market">
 <meta property="og:description" content="Finding and fixing a training collapse in a teacher and student market simulator. A case study by Adarsh Tiwari.">
-<meta property="og:image" content="https://tiwari-adarsh0830.github.io/preview.jpg">
+<meta property="og:image" content="https://tiwari-adarsh0830.github.io/preview-3d.jpg">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
@@ -35,7 +35,7 @@
 </ol>
 <p>The teacher is rewarded for keeping the market in a target zone, a little harder than what the student can already handle. Too easy and the student learns nothing. Too hard and it can't learn at all.</p>
 
-<p class="note">My part: I built the first version of the simulator, which my classmate later rewrote to run on a GPU. After that I worked on getting training to hold up. I fixed bugs in the order book and the training loop, a warm-up stage that never ended, and the collapse on this page.</p>
+<p class="note">My part: I built the first version of the simulator, which my classmate later rewrote. After that I worked on getting training to hold up. I fixed bugs in the order book and the training loop, a warm-up stage that never ended, and the collapse on this page.</p>
 
 <h2>What went wrong</h2>
 <p>A long run started well and then fell apart. The student's Sharpe ratio rose above 1 early on and ended below zero. Shorter runs had looked fine, so nothing had caught it.</p>
